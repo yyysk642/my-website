@@ -843,21 +843,24 @@ small .c-mark {
   }
 
   /*メニュー本体*/
-  .pc-nav {
+ .pc-nav {
     position: fixed;
     top: 0;
-    left: -375px;
+    left: 0;
     width: 100%;
     height: 100%;
     background: #fff;
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
-    transition: left 0.4s ease;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.4s ease, visibility 0s linear 0.4s;
     z-index: 2;
   }
 
   #menu-toggle:checked~.pc-nav {
-    left: 0;
-    /*開いたときは左0*/
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s ease, visibility 0s;
   }
 
   .pc-nav ul {
